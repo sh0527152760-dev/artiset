@@ -22,20 +22,24 @@ export function Wave({ color, flip = false, className = "" }: { color: string; f
   );
 }
 
-/** A slowly spinning round badge with text on a circle. */
+/** A slowly spinning round badge with text around the edge (letters placed one by one, RTL = counter-clockwise). */
 export function SpinBadge({ text, className = "" }: { text: string; className?: string }) {
+  const chars = [...text];
+  const step = 360 / chars.length;
   return (
-    <div aria-hidden className={`spin-badge pointer-events-none absolute ${className}`}>
-      <svg viewBox="0 0 120 120" className="spin h-full w-full">
-        <defs>
-          <path id="spin-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
-        </defs>
-        <circle cx="60" cy="60" r="59" fill="currentColor" />
-        <text className="font-brand" fontSize="13.5" letterSpacing="1.5" fill="#3c3c3b">
-          <textPath href="#spin-circle">{text}</textPath>
-        </text>
-      </svg>
-      <svg viewBox="0 0 24 24" className="absolute inset-0 m-auto h-1/3 w-1/3 text-[var(--ink)]">
+    <div aria-hidden className={`spin-badge pointer-events-none absolute rounded-full bg-current ${className}`}>
+      <div className="spin absolute inset-0">
+        {chars.map((ch, i) => (
+          <span
+            key={i}
+            className="font-brand absolute left-1/2 top-0 h-1/2 origin-bottom -translate-x-1/2 pt-[7%] text-[0.8rem] leading-none text-[#3c3c3b]"
+            style={{ transform: `translateX(-50%) rotate(${-i * step}deg)` }}
+          >
+            {ch}
+          </span>
+        ))}
+      </div>
+      <svg viewBox="0 0 24 24" className="absolute inset-0 m-auto h-1/3 w-1/3 text-[#3c3c3b]">
         <path d="M12 0c.9 6.2 5.8 11.1 12 12-6.2.9-11.1 5.8-12 12-.9-6.2-5.8-11.1-12-12C6.2 11.1 11.1 6.2 12 0z" fill="currentColor" />
       </svg>
     </div>
