@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { Sparkle, Wave } from "@/components/site/deco";
 import { getSite } from "@/server/services/site";
 
 export const dynamic = "force-dynamic";
@@ -27,19 +28,21 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   ].filter(Boolean) as { href: string; label: string }[];
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-brand-ink">
+    <div className="site flex min-h-screen flex-col text-brand-ink">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:right-2 focus:top-2 focus:z-50 focus:bg-white focus:p-2">
         דילוג לתוכן
       </a>
       <SiteHeader links={nav} />
-      <main id="main" className="flex-1 pb-16 has-[>section:last-child.band-ink]:pb-0">
+      <main id="main" className="flex-1 pb-16 has-[>section:last-child.band-glow]:pb-0">
         {children}
       </main>
-      <footer className="no-print band-ink dots-light relative overflow-hidden">
-        <span aria-hidden className="shape shape-circle float-slow -bottom-16 -left-16 h-48 w-48 opacity-80" />
+      <Wave color="var(--ink-deep)" className="no-print -mb-px" />
+      <footer className="no-print band-glow relative overflow-hidden">
+        <span aria-hidden className="blob -bottom-24 -left-24 h-72 w-72 bg-[var(--pop)] opacity-40" />
+        <Sparkle className="left-[30%] top-10 h-6 w-6 text-[var(--pink)]" />
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
           <div>
-            <span className="inline-block bg-white p-1 transition duration-300 hover:-rotate-2">
+            <span className="inline-block rounded-xl bg-white p-1.5 transition duration-300 hover:-rotate-3 hover:scale-105">
               <Image src="/brand/logo.svg" alt="ARTISET ארטיסט" width={150} height={48} />
             </span>
             <p className="mt-3 text-sm text-white/75">ערכות יצירה לבתי ספר, קבוצות ומוסדות</p>
