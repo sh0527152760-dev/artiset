@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // sharp + pg run only on the server
+  serverExternalPackages: ["sharp", "pg"],
   turbopack: {
     rules: {
       "*.css": {
