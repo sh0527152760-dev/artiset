@@ -258,3 +258,34 @@ describe("partial updates", () => {
     expect(u).toMatchObject({ price: 350, name: "שלג", tag_ids: [tag.id], is_available: true });
   });
 });
+
+describe("public catalog prices and shipping", () => {
+  it("gives starting prices at the minimum quantity and marks quotes without known shipping as not final", async () => {
+    const pool = await createComponentType({ name: "משטחים", display_type: "gallery" }, db());
+    const sA = randomUUID();
+    const sB = randomUUID();
+    await createComponent({ type_id: pool.id, name: "יקר", price: 900 }, db());
+    await createComponent({ type_id: pool.id, name: "עם מידות", price: 800, sizes: [
+      { id: sA, label: "קטן", price: 300, cost: null, is_available: true },
+      { id: sB, label: "גדול", price: 1000, cost: null, is_available: true },
+    ] }, db());
+    const kt = await createKitType({ name: "סימנייה", base_price: 100, min_quantity: 20, is_active: true, fields: [
+      { id: "base", label: "משטח", input_type: "component", component_type_id: pool.id, required: true, quantity: 1 },
+    ] }, db());
+    const cat = await publicCatalog(db());
+    expect(cat.kit_types[0]).toMatchObject({ price_from: 400, price_quantity: 20, orderable: true });
+
+    await setSetting("shipping", { options: [
+      { id: "pickup", label: "איסוף", price: 0, requires_address: false },
+      { id: "courier", label: "שליח", price: null, requires_address: true },
+    ] }, db());
+    const line = { kit_type_id: kt.id, quantity: 20, selections: { base: { kind: "component", component_id: (cat.components.find((c) => c.name === "יקר"))!.id } } };
+    const none = await computeQuote({ lines: [line] }, {}, db());
+    expect(none.is_final).toBe(false);
+    const pickup = await computeQuote({ lines: [line], shipping_option_id: "pickup" }, {}, db());
+    expect(pickup).toMatchObject({ is_final: true, total: 1000 * 20 });
+    const courier = await computeQuote({ lines: [line], shipping_option_id: "courier" }, {}, db());
+    expect(courier.is_final).toBe(false);
+    await expect(computeQuote({ lines: [line], shipping_option_id: "nope" }, {}, db())).rejects.toThrow();
+  });
+});

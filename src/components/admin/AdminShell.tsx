@@ -13,6 +13,7 @@ const NAV = [
   { href: "/admin/ready-kits", label: "ערכות מוכנות" },
   { href: "/admin/tags", label: "תגיות" },
   { href: "/admin/pricing", label: "תמחור והנחות" },
+  { href: "/admin/content", label: "תוכן האתר" },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {

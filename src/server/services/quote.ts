@@ -35,7 +35,15 @@ export async function computeQuote(input: unknown, opts: { admin?: boolean } = {
       readyKit: rk ? { id: rk.id, selections: rk.selections, special_price: rk.special_price } : null,
     };
   });
-  const q = priceOrder({ lines }, comps, pricing, { internal: true });
+  const shippingSettings = await getSetting("shipping", db);
+  const shipping = data.shipping_option_id ? shippingSettings.options.find((o) => o.id === data.shipping_option_id) : null;
+  if (data.shipping_option_id && !shipping) throw badRequest("אפשרות משלוח לא קיימת");
+  const q = priceOrder(
+    { lines, shipping_required: true, shipping_price: shipping ? shipping.price : null },
+    comps,
+    pricing,
+    { internal: true },
+  );
   return {
     valid: q.valid,
     subtotal: q.subtotal,
@@ -43,6 +51,8 @@ export async function computeQuote(input: unknown, opts: { admin?: boolean } = {
     total: q.total,
     is_final: q.is_final,
     total_kits: q.total_kits,
+    shipping_price: q.shipping_price,
+    shipping_option: shipping ? { id: shipping.id, label: shipping.label, requires_address: shipping.requires_address } : null,
     lines: q.lines.map((l) => ({
       quantity: l.quantity,
       min_quantity: l.min_quantity,

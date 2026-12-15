@@ -3,6 +3,7 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { getDb, type DB } from "@/db";
 import { componentTypes, components, kitTypes, readyKits, settings, tags } from "@/db/schema";
 import type { ResolverComponent } from "@/lib/builder/resolve";
+import { cheapestSelections, priceLine, DEFAULT_PRICING_SETTINGS, type PricingSettings } from "@/lib/pricing/pricing";
 import type { PublicComponent, PublicTag } from "@/lib/types";
 import { PUBLIC_SETTING_KEYS, settingDefaults, type SettingKey } from "@/lib/settings";
 
@@ -75,6 +76,17 @@ export async function publicCatalog(db: DB = getDb(), opts: { admin?: boolean } 
     db.select().from(settings).where(inArray(settings.key, PUBLIC_SETTING_KEYS)),
   ]);
   const activeTypes = new Set(types.map((t) => t.id));
+  const pricing = (settingRows.find((r) => r.key === "pricing")?.value as PricingSettings | undefined) ?? DEFAULT_PRICING_SETTINGS;
+  const internalComps = await loadComponents(db, { internal: true });
+  const priceAt = (kt: (typeof kts)[number], selections: import("@/lib/types").Selections, rk?: (typeof rks)[number]) => {
+    const q = priceLine(
+      { kitType: kt, selections, quantity: kt.min_quantity, readyKit: rk ? { id: rk.id, selections: rk.selections, special_price: rk.special_price } : null },
+      internalComps,
+      pricing,
+      { internal: true },
+    );
+    return { price_from: q.errors.length ? null : q.unit_price_after_discount, price_quantity: kt.min_quantity, orderable: q.errors.length === 0 };
+  };
   const publicComponents: PublicComponent[] = [...comps.values()]
     .filter((c) => !c.is_hidden && activeTypes.has(c.type_id))
     .map((c) => ({
@@ -117,6 +129,7 @@ export async function publicCatalog(db: DB = getDb(), opts: { admin?: boolean } 
       instructions: k.instructions,
       video: k.video,
       sort_order: k.sort_order,
+      ...priceAt(k, cheapestSelections(k, internalComps)),
     })),
     ready_kits: rks.map((r) => ({
       id: r.id,
@@ -130,6 +143,10 @@ export async function publicCatalog(db: DB = getDb(), opts: { admin?: boolean } 
       special_price: r.special_price,
       featured: r.featured,
       sort_order: r.sort_order,
+      ...(() => {
+        const kt = kts.find((k) => k.id === r.kit_type_id);
+        return kt ? priceAt(kt, r.selections, r) : { price_from: null, price_quantity: 0, orderable: false };
+      })(),
     })),
     settings: settingsOut,
   };

@@ -204,6 +204,7 @@ export const quoteInput = z.object({
     )
     .min(1)
     .max(50),
+  shipping_option_id: z.string().max(64).nullable().optional(),
 });
 
 /**

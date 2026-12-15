@@ -17,3 +17,23 @@ body {
 .font-brand {
   font-family: var(--font-brand), var(--font-sans);
 }
+
+/* --- ARTISET site: logo concept (thin dark frame, soft pink, light gray) --- */
+.frame {
+  border: 2px solid var(--color-brand-ink);
+}
+.frame-thin {
+  border: 1px solid var(--color-brand-ink);
+}
+.img-placeholder {
+  background-color: #fbeef2;
+  background-image: repeating-linear-gradient(135deg, rgba(239, 191, 203, 0.55) 0 10px, transparent 10px 22px);
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

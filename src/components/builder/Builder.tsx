@@ -149,7 +149,7 @@ export function Builder({
             const pool = f.component_type_id ? typeById.get(f.component_type_id) : undefined;
             const errs = fieldErrors(f.id);
             return (
-              <fieldset key={f.id} className="rounded-lg border bg-white p-4">
+              <fieldset key={f.id} className="frame-thin bg-white p-4">
                 <legend className="px-1 text-sm font-semibold">
                   {f.label}
                   {f.required ? <span className="text-red-600"> *</span> : <span className="font-normal text-neutral-400"> (רשות)</span>}
@@ -234,8 +234,8 @@ export function Builder({
           })}
       </div>
 
-      <aside className="lg:sticky lg:top-4 lg:self-start">
-        <div className="space-y-3 rounded-lg border bg-white p-4 text-sm">
+      <aside className="lg:sticky lg:top-24 lg:self-start">
+        <div className="frame space-y-3 bg-white p-4 text-sm">
           <h3 className="font-semibold">{kitType.name}</h3>
           <ul className="space-y-1 text-neutral-700">
             {shownSelections.map(({ field: f, value }) => {
@@ -324,7 +324,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={cx("rounded-full border px-3 py-1 text-sm", on ? "border-neutral-800 bg-neutral-800 text-white" : "bg-white hover:bg-neutral-50")}
+      className={cx("rounded-full border px-3 py-1 text-sm", on ? "border-brand-ink bg-brand-ink text-white" : "bg-white hover:bg-neutral-50")}
     >
       {children}
     </button>
@@ -407,7 +407,7 @@ function ComponentPicker({
             type="button"
             aria-pressed={!value}
             onClick={() => onPick(null)}
-            className={cx("rounded-lg border p-2 text-sm", !value ? "border-neutral-800 ring-1 ring-neutral-800" : "hover:bg-neutral-50")}
+            className={cx("rounded-lg border p-2 text-sm", !value ? "border-brand-ink ring-2 ring-brand-pink" : "hover:bg-neutral-50")}
           >
             ללא
           </button>
@@ -421,7 +421,7 @@ function ComponentPicker({
               type="button"
               aria-pressed={on}
               onClick={() => onPick(i.id)}
-              className={cx("flex flex-col items-center gap-1 rounded-lg border p-2 text-center text-xs", on ? "border-neutral-800 ring-1 ring-neutral-800" : "hover:bg-neutral-50")}
+              className={cx("flex flex-col items-center gap-1 rounded-lg border p-2 text-center text-xs", on ? "border-brand-ink ring-2 ring-brand-pink" : "hover:bg-neutral-50")}
             >
               {displayType === "color_symbol" ? (
                 colorSwatch(name) ? (

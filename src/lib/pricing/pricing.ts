@@ -263,3 +263,45 @@ export function validateTiers(tiers: DiscountTier[]): string | null {
 
 export const formatILS = (agorot: number) =>
   `₪${(agorot / 100).toLocaleString("he-IL", { minimumFractionDigits: agorot % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+
+/**
+ * Cheapest orderable build of a kit type (for "starting from" prices in the catalog):
+ * walks the fields in order and picks the cheapest allowed option (and size) for each
+ * required component field. Optional fields stay empty.
+ */
+export function cheapestSelections(
+  kitType: ResolverKitType,
+  components: Map<string, ResolverComponent> | Record<string, ResolverComponent>,
+): Selections {
+  const comps = toMap(components);
+  const sel: Selections = {};
+  for (const f of kitType.fields) {
+    if (!f.required) continue;
+    const r = resolveKit({ kitType, components: comps, selections: sel });
+    const rf = r.fields.find((x) => x.field.id === f.id);
+    if (!rf || !rf.visible) continue;
+    if (f.input_type === "component") {
+      let best: { id: string; size: string | null; price: number } | null = null;
+      for (const cid of rf.allowed_component_ids) {
+        const c = comps.get(cid)!;
+        const trial = resolveKit({ kitType, components: comps, selections: { ...sel, [f.id]: { kind: "component", component_id: cid } } });
+        const sizes = c.sizes.length ? trial.fields.find((x) => x.field.id === f.id)!.allowed_size_ids : [null];
+        for (const sid of sizes) {
+          const p = effectivePrice(c, sid);
+          if (!best || p < best.price) best = { id: cid, size: sid, price: p };
+        }
+      }
+      if (best) sel[f.id] = { kind: "component", component_id: best.id, size_id: best.size };
+    } else if (f.input_type === "choice" && f.options?.length) {
+      const o = [...f.options].sort((a, b) => (a.price ?? 0) - (b.price ?? 0))[0];
+      sel[f.id] = { kind: "choice", option_id: o.id };
+    } else if (f.input_type === "personalization") {
+      const r2 = rf.allowed_component_ids[0];
+      sel[f.id] = r2
+        ? { kind: "personalization", mode: "pool", component_id: r2 }
+        : { kind: "personalization", mode: "file", text: "בהמשך" };
+    } else if (f.input_type === "text") sel[f.id] = { kind: "text", value: "-" };
+    else if (f.input_type === "file") sel[f.id] = { kind: "file", later: true };
+  }
+  return sel;
+}

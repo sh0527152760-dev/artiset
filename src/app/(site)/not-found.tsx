@@ -1,0 +1,12 @@
+import Link from "next/link";
+
+export default function NotFound() {
+  return (
+    <div className="mx-auto max-w-xl px-4 py-20 text-center">
+      <h1 className="font-brand mb-3 text-4xl">העמוד לא נמצא</h1>
+      <Link href="/" className="underline">
+        לדף הבית
+      </Link>
+    </div>
+  );
+}
