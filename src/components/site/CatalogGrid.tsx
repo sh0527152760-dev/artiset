@@ -97,7 +97,7 @@ export function CatalogGrid({
             type="button"
             aria-pressed={!active}
             onClick={reset}
-            className={`rounded-full border-2 border-brand-ink px-4 py-1 text-sm transition hover:-translate-y-0.5 ${!active ? "bg-brand-ink text-white" : "bg-white hover:bg-[var(--pink)]"}`}
+            className={`rounded-md border-2 border-brand-ink px-4 py-1 text-sm transition hover:-translate-y-0.5 ${!active ? "bg-brand-ink text-white" : "bg-white hover:bg-[var(--pink)]"}`}
           >
             הכל
           </button>
@@ -110,7 +110,7 @@ export function CatalogGrid({
                 type="button"
                 aria-pressed={on}
                 onClick={() => setTagIds(on ? tagIds.filter((x) => x !== t.id) : [...tagIds, t.id])}
-                className={`inline-flex items-center gap-1.5 rounded-full border-2 border-brand-ink px-4 py-1 text-sm transition hover:-translate-y-0.5 ${on ? "bg-[var(--pink)] text-brand-ink" : "bg-white hover:bg-[var(--pink-soft)]"}`}
+                className={`inline-flex items-center gap-1.5 rounded-md border-2 border-brand-ink px-4 py-1 text-sm transition hover:-translate-y-0.5 ${on ? "bg-[var(--pink)] text-brand-ink" : "bg-white hover:bg-[var(--pink-soft)]"}`}
               >
                 {sw && <span aria-hidden className="h-3 w-3 rounded-full border" style={{ background: sw }} />}
                 {t.name}
@@ -139,7 +139,7 @@ export function CatalogGrid({
                   <SiteImage image={i.image} alt={i.name} className="aspect-square w-full bg-white" />
                 </Link>
                 {i.kind === "custom" && (
-                  <span className="font-brand absolute right-3 top-3 rotate-3 rounded-full border-2 border-brand-ink bg-[var(--teal)] px-3 py-0.5 text-lg transition group-hover:rotate-0">
+                  <span className="font-brand absolute right-3 top-3 rotate-3 rounded-md border-2 border-brand-ink bg-[var(--teal)] px-3 py-0.5 text-lg transition group-hover:rotate-0">
                     הרכבה אישית
                   </span>
                 )}

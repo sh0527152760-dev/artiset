@@ -10,7 +10,7 @@ export default async function CatalogPage() {
   const site = await getSite();
   return (
     <>
-      <PageBand title="קטלוג ערכות">ערכות מוכנות שאפשר להזמין כמו שהן או להתאים, וסוגי יצירה להרכבה אישית.</PageBand>
+      <PageBand title="קטלוג ערכות" />
       <div className="mx-auto max-w-6xl px-4 py-10">
         <CatalogGrid items={catalogItems(site)} kitTypes={site.kit_types} tags={site.tags} />
       </div>

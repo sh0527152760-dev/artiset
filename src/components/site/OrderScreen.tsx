@@ -204,7 +204,7 @@ export function OrderScreen({ ordersOpen }: { ordersOpen: boolean }) {
                 return (
                   <li key={l.id} className="frame bg-white">
                     <div className="flex flex-col gap-4 p-4 sm:flex-row">
-                      <SiteImage image={d.image} alt={d.name} className="h-28 w-28 shrink-0" label="תמונה בקרוב" />
+                      <SiteImage image={d.image} alt={d.name} className="h-28 w-28 shrink-0" />
                       <div className="min-w-0 flex-1">
                         <h3 className="font-brand text-2xl">{d.name}</h3>
                         {d.typeName !== d.name && <p className="text-xs text-neutral-500">{d.typeName}</p>}

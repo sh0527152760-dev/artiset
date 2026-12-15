@@ -10,7 +10,7 @@ export function Gallery({ images, name }: { images: ImageRef[]; name: string }) 
   return (
     <div>
       <div className="frame bg-white">
-        <SiteImage image={cur} alt={name} thumb={false} className="aspect-[4/3] w-full" priority label="תמונות הערכה יתווספו בקרוב" />
+        <SiteImage image={cur} alt={name} thumb={false} className="aspect-[4/3] w-full" priority />
       </div>
       {images.length > 1 && (
         <ul className="mt-3 flex gap-2 overflow-x-auto">

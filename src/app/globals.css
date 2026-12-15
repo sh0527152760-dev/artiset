@@ -2,7 +2,7 @@
 
 @theme inline {
   --font-brand: var(--font-brand);
-  --font-sans: system-ui, "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif;
+  --font-sans: var(--font-latin), var(--font-brand), system-ui, "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif;
   --color-brand-pink: #efbfcb;
   --color-brand-ink: #3c3c3b;
   --color-brand-gray: #b2b2b2;
@@ -17,7 +17,7 @@ body {
 }
 
 .font-brand {
-  font-family: var(--font-brand), var(--font-sans);
+  font-family: var(--font-latin), var(--font-brand), var(--font-sans);
 }
 
 /* --- ARTISET site: logo concept (thin dark frame, soft pink, light gray) --- */
@@ -302,6 +302,9 @@ body {
 .site .frame-thin {
   border-radius: 1.1rem;
 }
+.site .frame-thin {
+  border-radius: 6px;
+}
 .site .frame-offset {
   border-radius: 1.5rem;
   box-shadow: 10px 10px 0 var(--pop), var(--glow);
@@ -322,7 +325,7 @@ body {
 
 /* pill buttons with gradient and a shine sweep */
 .site .btn {
-  border-radius: 9999px;
+  border-radius: 6px;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -395,6 +398,25 @@ body {
   background: radial-gradient(1200px 500px at 85% -10%, rgba(255, 122, 165, 0.35), transparent 60%),
     radial-gradient(900px 500px at 0% 110%, rgba(107, 194, 191, 0.22), transparent 60%), var(--ink-deep);
   color: #fff;
+}
+
+/* wavy edges: the band itself is cut (mask), so its gradient fills right up to the wave */
+.wave-top {
+  --wave-h: 48px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V30C120 0 240 0 360 22s240 38 360 16S960 0 1080 12s240 34 360 18v30z'/%3E%3C/svg%3E") top / 100% var(--wave-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--wave-h) - 1px) / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V30C120 0 240 0 360 22s240 38 360 16S960 0 1080 12s240 34 360 18v30z'/%3E%3C/svg%3E") top / 100% var(--wave-h) no-repeat, linear-gradient(#000, #000) 0 calc(var(--wave-h) - 1px) / 100% 100% no-repeat;
+  padding-top: var(--wave-h);
+}
+.wave-bottom {
+  --wave-h: 48px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0v30c120 30 240 30 360 8s240-38 360-16 240 38 360 26 240-34 360-18V0z'/%3E%3C/svg%3E") bottom / 100% var(--wave-h) no-repeat, linear-gradient(#000, #000) 0 0 / 100% calc(100% - var(--wave-h) + 1px) no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0v30c120 30 240 30 360 8s240-38 360-16 240 38 360 26 240-34 360-18V0z'/%3E%3C/svg%3E") bottom / 100% var(--wave-h) no-repeat, linear-gradient(#000, #000) 0 0 / 100% calc(100% - var(--wave-h) + 1px) no-repeat;
+}
+@media (max-width: 767px) {
+  .wave-top,
+  .wave-bottom {
+    --wave-h: 28px;
+  }
 }
 
 /* glowing blurred blobs */
@@ -504,7 +526,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  border-radius: 9999px;
+  border-radius: 6px;
   border: 2px solid var(--ink);
   background: #fff;
   color: var(--ink);
@@ -551,7 +573,7 @@ body {
 
 /* nav pills */
 .nav-pill {
-  border-radius: 9999px;
+  border-radius: 6px;
   padding: 0.4rem 0.95rem;
   transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }

@@ -23,9 +23,9 @@ export function Wave({ color, flip = false, className = "" }: { color: string; f
 }
 
 /** A slowly spinning round badge with text around the edge (letters placed one by one, RTL = counter-clockwise). */
-export function SpinBadge({ text, className = "" }: { text: string; className?: string }) {
+export function SpinBadge({ text = "", className = "" }: { text?: string; className?: string }) {
   const chars = [...text];
-  const step = 360 / chars.length;
+  const step = 360 / Math.max(chars.length, 1);
   return (
     <div aria-hidden className={`spin-badge pointer-events-none absolute rounded-full bg-current ${className}`}>
       <div className="spin absolute inset-0">

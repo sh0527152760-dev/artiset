@@ -65,12 +65,15 @@ const scanner = new Scanner({
   ],
 });
 const font = `@font-face{font-family:"Panorama PM";src:url(fonts/PanoramaPM-Regular.woff2) format("woff2");font-display:swap}
-:root{--font-brand:"Panorama PM"}`;
+@font-face{font-family:"Nunito Sans";src:url(fonts/NunitoSans-Variable.woff2) format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(fonts/NunitoSans-Italic-Variable.woff2) format("woff2");font-weight:200 1000;font-style:italic;font-display:swap}
+:root{--font-brand:"Panorama PM";--font-latin:"Nunito Sans"}`;
 fs.writeFileSync(path.join(out, "app.css"), font + "\n" + compiler.build(scanner.scan()));
 
 // assets
 fs.mkdirSync(path.join(out, "fonts"), { recursive: true });
-fs.copyFileSync(path.join(root, "src/app/fonts/PanoramaPM-Regular.woff2"), path.join(out, "fonts/PanoramaPM-Regular.woff2"));
+for (const f of ["PanoramaPM-Regular.woff2", "NunitoSans-Variable.woff2", "NunitoSans-Italic-Variable.woff2"])
+  fs.copyFileSync(path.join(root, "src/app/fonts", f), path.join(out, "fonts", f));
 fs.mkdirSync(path.join(out, "brand"), { recursive: true });
 fs.copyFileSync(path.join(root, "public/brand/logo-framed.png"), path.join(out, "brand/logo-framed.png"));
 const catalog = fs.readFileSync(path.join(root, "demo/catalog.json"), "utf8");

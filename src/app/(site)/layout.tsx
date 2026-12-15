@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { Sparkle, Wave } from "@/components/site/deco";
+import { Sparkle } from "@/components/site/deco";
 import { getSite } from "@/server/services/site";
 
 export const dynamic = "force-dynamic";
@@ -36,8 +36,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="main" className="flex-1 pb-16 has-[>section:last-child.band-glow]:pb-0">
         {children}
       </main>
-      <Wave color="var(--ink-deep)" className="no-print -mb-px" />
-      <footer className="no-print band-glow relative overflow-hidden">
+      <footer className="no-print band-glow wave-top relative overflow-hidden">
         <span aria-hidden className="blob -bottom-24 -left-24 h-72 w-72 bg-[var(--pop)] opacity-40" />
         <Sparkle className="left-[30%] top-10 h-6 w-6 text-[var(--teal)]" />
         <span aria-hidden className="blob -right-24 -top-24 h-64 w-64 bg-[var(--teal)] opacity-25" />
@@ -67,6 +66,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               ))}
             </ul>
           </div>
+          {(biz.phone || biz.email || biz.address || biz.hours) && (
           <div className="text-sm">
             <h2 className="font-brand mb-3 text-2xl text-[var(--teal)]">יצירת קשר</h2>
             <ul className="space-y-1 text-white/85">
@@ -82,9 +82,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               )}
               {biz.address && <li>{biz.address}</li>}
               {biz.hours && <li>{biz.hours}</li>}
-              {!biz.phone && !biz.email && <li className="text-white/50">פרטי הקשר יתווספו בקרוב</li>}
             </ul>
           </div>
+          )}
         </div>
         <p className="relative border-t border-white/15 py-4 text-center text-xs text-white/60">© {new Date().getFullYear()} {biz.name || "ARTISET"}</p>
       </footer>

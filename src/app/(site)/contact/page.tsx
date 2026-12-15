@@ -33,7 +33,6 @@ export default async function ContactPage() {
         )}
         {b.address && <p>{b.address}</p>}
         {b.hours && <p className="text-base text-neutral-600">{b.hours}</p>}
-        {!b.phone && !b.email && !wa && <p className="text-base text-neutral-500">פרטי הקשר יתווספו בקרוב.</p>}
       </div>
     </div>
     </>

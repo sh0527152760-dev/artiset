@@ -1,7 +1,7 @@
 import type { ImageRef } from "@/lib/types";
 
 /**
- * Image with a clear branded placeholder when no photo was uploaded yet.
+ * Image, or a plain branded pattern (no visible text) when no photo was uploaded yet.
  * Real photos are added later by the admin.
  */
 export function SiteImage({
@@ -21,9 +21,7 @@ export function SiteImage({
 }) {
   if (!image)
     return (
-      <div role="img" aria-label={alt ? `${alt} — ${label}` : label} className={`img-placeholder flex items-center justify-center ${className}`}>
-        <span className="frame-thin bg-white/85 px-3 py-1 text-xs text-brand-ink">{label}</span>
-      </div>
+      <div role="img" aria-label={alt || label} className={`img-placeholder ${className}`} />
     );
   return (
     // eslint-disable-next-line @next/next/no-img-element
