@@ -13,7 +13,7 @@ export function SiteHeader({ links }: { links: { href: string; label: string }[]
     <header className="no-print sticky top-0 z-40 border-b-2 border-brand-ink bg-white/80 shadow-[0_8px_30px_-18px_rgba(240,82,127,0.6)] backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
         <Link href="/" aria-label="ARTISET דף הבית" className="shrink-0 transition duration-300 hover:-rotate-2 hover:scale-105">
-          <Image src="/brand/logo.svg" alt="ARTISET ארטיסט" width={132} height={42} priority />
+          <Image src="/brand/logo-framed.png" alt="ARTISET ארטיסט" width={132} height={42} priority />
         </Link>
         <nav aria-label="ניווט ראשי" className="hidden flex-1 md:block">
           <ul className="flex gap-1 pr-4">

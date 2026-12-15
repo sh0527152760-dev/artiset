@@ -6,6 +6,8 @@
   --color-brand-pink: #efbfcb;
   --color-brand-ink: #3c3c3b;
   --color-brand-gray: #b2b2b2;
+  --color-brand-peach: #ffe2b3;
+  --color-brand-teal: #6bc2bf;
 }
 
 body {
@@ -47,6 +49,8 @@ body {
   --pink-deep: #e79aae;
   --ink: #3c3c3b;
   --ink-deep: #2b2b2a;
+  --peach: #ffe2b3;
+  --teal: #6bc2bf;
 }
 .band-ink {
   background: var(--ink);
@@ -355,7 +359,29 @@ body {
   box-shadow: 5px 5px 0 var(--pop), var(--glow);
 }
 .site .btn-ghost:hover {
-  box-shadow: 5px 5px 0 var(--pop);
+  box-shadow: 5px 5px 0 var(--teal);
+}
+.site .btn-teal {
+  background: linear-gradient(135deg, #bfeae8, var(--teal));
+  color: var(--ink);
+}
+.site .btn-teal:hover {
+  box-shadow: 5px 5px 0 var(--ink), 0 18px 45px -14px rgba(107, 194, 191, 0.7);
+}
+.band-peach {
+  background: linear-gradient(120deg, #fff3de, var(--peach) 55%, #ffd49a);
+  color: var(--ink);
+}
+.chip-teal {
+  box-shadow: 4px 4px 0 var(--teal);
+}
+.glow-teal {
+  background: linear-gradient(135deg, #d9f3f2, var(--teal));
+  box-shadow: 0 0 0 6px rgba(107, 194, 191, 0.2), 0 0 30px rgba(107, 194, 191, 0.55);
+}
+.glow-peach {
+  background: linear-gradient(135deg, #fff6e6, var(--peach) 50%, #ffc979);
+  box-shadow: 0 0 0 6px rgba(255, 226, 179, 0.2), 0 0 30px rgba(255, 210, 140, 0.55);
 }
 
 /* bands */
@@ -367,7 +393,7 @@ body {
 }
 .band-glow {
   background: radial-gradient(1200px 500px at 85% -10%, rgba(255, 122, 165, 0.35), transparent 60%),
-    radial-gradient(900px 500px at 0% 110%, rgba(239, 191, 203, 0.25), transparent 60%), var(--ink-deep);
+    radial-gradient(900px 500px at 0% 110%, rgba(107, 194, 191, 0.22), transparent 60%), var(--ink-deep);
   color: #fff;
 }
 
@@ -394,7 +420,7 @@ body {
 
 /* shimmering gradient text */
 .text-shine {
-  background: linear-gradient(90deg, var(--pink) 0%, #fff 25%, var(--pop) 50%, #fff 75%, var(--pink) 100%);
+  background: linear-gradient(90deg, var(--pink) 0%, var(--peach) 25%, var(--pop) 50%, var(--teal) 75%, var(--pink) 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -469,7 +495,7 @@ body {
   position: absolute;
   width: 90px;
   height: 26px;
-  background: rgba(255, 122, 165, 0.6);
+  background: rgba(107, 194, 191, 0.7);
   backdrop-filter: blur(2px);
 }
 
@@ -530,7 +556,7 @@ body {
   transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 .nav-pill:hover {
-  background: var(--pink-soft);
+  background: var(--peach);
   transform: translateY(-2px);
 }
 .nav-pill[aria-current="page"] {

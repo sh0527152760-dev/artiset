@@ -21,14 +21,15 @@ export default async function Home() {
       {c.hero.visible && (
         <section className="band-glow relative overflow-hidden">
           <span aria-hidden className="blob -right-24 -top-24 h-96 w-96 bg-[var(--pop)]" />
-          <span aria-hidden className="blob bottom-[-8rem] left-[20%] h-80 w-80 bg-[var(--pink)]" style={{ animationDelay: "-6s" }} />
+          <span aria-hidden className="blob bottom-[-8rem] left-[20%] h-80 w-80 bg-[var(--teal)] opacity-40" style={{ animationDelay: "-6s" }} />
+          <span aria-hidden className="blob left-[-6rem] top-10 h-64 w-64 bg-[var(--peach)] opacity-30" style={{ animationDelay: "-3s" }} />
           <Sparkle className="right-[8%] top-10 h-8 w-8 text-[var(--pink)]" />
-          <Sparkle className="right-[46%] top-16 h-5 w-5 text-white" style={{ animationDelay: "-1.2s" }} />
+          <Sparkle className="right-[46%] top-16 h-5 w-5 text-[var(--peach)]" style={{ animationDelay: "-1.2s" }} />
           <Sparkle className="bottom-14 right-[38%] h-10 w-10 text-[var(--pop)]" style={{ animationDelay: "-2.1s" }} />
-          <Sparkle className="left-[6%] top-[18%] h-6 w-6 text-[var(--pink)]" style={{ animationDelay: "-0.6s" }} />
+          <Sparkle className="left-[6%] top-[18%] h-6 w-6 text-[var(--teal)]" style={{ animationDelay: "-0.6s" }} />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-24 pt-14 md:grid-cols-[1.1fr_1fr] md:pb-32 md:pt-20">
             <div className="flex flex-col gap-7">
-              <span className="rise chip w-fit -rotate-2 text-sm">✦ ערכות יצירה בהתאמה אישית</span>
+              <span className="rise chip chip-teal w-fit -rotate-2 text-sm">✦ ערכות יצירה בהתאמה אישית</span>
               {c.hero.title && (
                 <h1 className="font-brand rise rise-2 text-5xl leading-[1.05] md:text-7xl">
                   <span className="text-shine">{c.hero.title}</span>
@@ -57,8 +58,8 @@ export default async function Home() {
                   )}
                 </div>
               </div>
-              <SpinBadge text="ערכות יצירה ✦ לבתי ספר ✦ לקבוצות ✦ למוסדות ✦ " className="-left-6 -top-10 z-20 h-28 w-28 text-[var(--pink)] md:-left-10 md:h-32 md:w-32" />
-              <span className="chip float absolute -bottom-6 -right-3 z-20 rotate-3 text-sm" style={{ ["--r" as string]: "3deg" }}>
+              <SpinBadge text="ערכות יצירה ✦ לבתי ספר ✦ לקבוצות ✦ למוסדות ✦ " className="-left-6 -top-10 z-20 h-28 w-28 text-[var(--peach)] md:-left-10 md:h-32 md:w-32" />
+              <span className="chip float absolute -bottom-6 -right-3 z-20 rotate-3 bg-[var(--peach)] text-sm" style={{ ["--r" as string]: "3deg" }}>
                 מחיר מתעדכן בזמן אמת
               </span>
             </div>
@@ -91,7 +92,7 @@ export default async function Home() {
                 {[...ribbonWords, ...ribbonWords].map((w, i) => (
                   <span key={i} className="flex items-center gap-6 px-6 text-lg font-semibold whitespace-nowrap text-[var(--pink)]">
                     {w}
-                    <span className="text-sm text-white">✦</span>
+                    <span className="text-sm text-[var(--teal)]">✦</span>
                   </span>
                 ))}
               </div>
@@ -136,7 +137,7 @@ export default async function Home() {
           <Link href="/builder" className="tilt group band-glow frame relative flex min-h-64 flex-col justify-between overflow-hidden !rounded-[2rem] p-8">
             <span aria-hidden className="blob -bottom-16 -left-16 h-56 w-56 bg-[var(--pop)]" />
             <Sparkle className="left-10 top-10 h-9 w-9 text-[var(--pink)]" />
-            <Sparkle className="bottom-28 left-28 h-5 w-5 text-white" style={{ animationDelay: "-2s" }} />
+            <Sparkle className="bottom-28 left-28 h-5 w-5 text-[var(--teal)]" style={{ animationDelay: "-2s" }} />
             <span className="relative text-sm font-semibold tracking-wide text-[var(--pink)]">✦ כל רכיב לפי הטעם שלכם</span>
             <span className="font-brand text-shine relative text-5xl md:text-6xl">הרכבה אישית</span>
             <span className="relative flex items-end justify-between gap-4">
@@ -181,8 +182,9 @@ export default async function Home() {
           <Wave color="var(--pink-soft)" />
           <div className="band-soft relative overflow-hidden pb-20 pt-8">
           <span aria-hidden className="blob -left-20 top-20 h-72 w-72 bg-[var(--pink)]" />
-          <span aria-hidden className="blob -right-20 bottom-10 h-64 w-64 bg-[var(--pop)] opacity-30" style={{ animationDelay: "-4s" }} />
-          <Sparkle className="left-[12%] top-10 h-8 w-8 text-[var(--pop)]" />
+          <span aria-hidden className="blob -right-20 bottom-10 h-64 w-64 bg-[var(--teal)] opacity-30" style={{ animationDelay: "-4s" }} />
+          <span aria-hidden className="blob left-[40%] bottom-0 h-56 w-56 bg-[var(--peach)] opacity-50" style={{ animationDelay: "-8s" }} />
+          <Sparkle className="left-[12%] top-10 h-8 w-8 text-[var(--teal)]" />
           <div className="reveal relative mx-auto max-w-6xl px-4">
             {c.catalog.title && (
               <h2 className="font-brand mb-8 text-5xl">
@@ -200,13 +202,13 @@ export default async function Home() {
         <section className="band-glow relative overflow-hidden pb-20 pt-16">
           <span aria-hidden className="blob -left-24 bottom-0 h-80 w-80 bg-[var(--pop)] opacity-40" />
           <Sparkle className="right-[10%] top-12 h-8 w-8 text-[var(--pink)]" />
-          <Sparkle className="bottom-16 left-[40%] h-5 w-5 text-white" style={{ animationDelay: "-1.4s" }} />
+          <Sparkle className="bottom-16 left-[40%] h-5 w-5 text-[var(--peach)]" style={{ animationDelay: "-1.4s" }} />
           <div className="reveal relative mx-auto max-w-6xl px-4">
             {c.how_it_works.title && <h2 className="font-brand mb-12 text-5xl md:text-6xl"><span className="text-shine">{c.how_it_works.title}</span></h2>}
             <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {c.how_it_works.steps.map((s, i) => (
                 <li key={i} className="group card-pop rounded-[1.5rem] border-2 border-white/20 bg-white/5 p-6 backdrop-blur-sm hover:border-[var(--pop)]">
-                  <span className="font-brand glow-num mb-5 flex h-16 w-16 items-center justify-center rounded-full text-3xl text-brand-ink transition duration-300 group-hover:rotate-12 group-hover:scale-110">
+                  <span className={`font-brand ${["glow-num", "glow-teal", "glow-peach"][i % 3]} mb-5 flex h-16 w-16 items-center justify-center rounded-full text-3xl text-brand-ink transition duration-300 group-hover:rotate-12 group-hover:scale-110`}>
                     {i + 1}
                   </span>
                   <h3 className="font-brand text-2xl">{s.title}</h3>
@@ -218,7 +220,7 @@ export default async function Home() {
               <Link href="/builder" className="btn btn-pink">
                 מתחילים להרכיב
               </Link>
-              <Link href="/catalog" className="btn btn-ghost">
+              <Link href="/catalog" className="btn btn-teal">
                 לערכות המוכנות
               </Link>
             </div>
@@ -227,7 +229,7 @@ export default async function Home() {
       )}
 
       {c.testimonials.visible && c.testimonials.items.length > 0 && (
-        <section className="band-pink relative overflow-hidden py-16">
+        <section className="band-peach relative overflow-hidden py-16">
           <div className="mx-auto max-w-6xl px-4">
             {c.testimonials.title && <h2 className="reveal font-brand mb-8 text-5xl">{c.testimonials.title}</h2>}
             <ul className="grid gap-6 md:grid-cols-3">

@@ -73,7 +73,7 @@ export function QuoteScreen() {
             {validUntil && <p>בתוקף עד: {validUntil}</p>}
           </div>
           <div className="text-left text-sm">
-            <Image src="/brand/logo.svg" alt="ARTISET ארטיסט" width={170} height={55} className="mr-auto" />
+            <Image src="/brand/logo-framed.png" alt="ARTISET ארטיסט" width={170} height={55} className="mr-auto" />
             <div className="mt-2 space-y-0.5 text-xs text-neutral-700">
               {biz.name && <p>{biz.name}</p>}
               {biz.phone && <p dir="ltr">{biz.phone}</p>}

@@ -39,16 +39,17 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Wave color="var(--ink-deep)" className="no-print -mb-px" />
       <footer className="no-print band-glow relative overflow-hidden">
         <span aria-hidden className="blob -bottom-24 -left-24 h-72 w-72 bg-[var(--pop)] opacity-40" />
-        <Sparkle className="left-[30%] top-10 h-6 w-6 text-[var(--pink)]" />
+        <Sparkle className="left-[30%] top-10 h-6 w-6 text-[var(--teal)]" />
+        <span aria-hidden className="blob -right-24 -top-24 h-64 w-64 bg-[var(--teal)] opacity-25" />
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
           <div>
             <span className="inline-block rounded-xl bg-white p-1.5 transition duration-300 hover:-rotate-3 hover:scale-105">
-              <Image src="/brand/logo.svg" alt="ARTISET ארטיסט" width={150} height={48} />
+              <Image src="/brand/logo-framed.png" alt="ARTISET ארטיסט" width={150} height={48} />
             </span>
             <p className="mt-3 text-sm text-white/75">ערכות יצירה לבתי ספר, קבוצות ומוסדות</p>
           </div>
           <div className="text-sm">
-            <h2 className="font-brand mb-3 text-2xl text-[var(--pink)]">ניווט</h2>
+            <h2 className="font-brand mb-3 text-2xl text-[var(--peach)]">ניווט</h2>
             <ul className="space-y-1.5">
               {nav.map((l) => (
                 <li key={l.href}>
@@ -67,7 +68,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </ul>
           </div>
           <div className="text-sm">
-            <h2 className="font-brand mb-3 text-2xl text-[var(--pink)]">יצירת קשר</h2>
+            <h2 className="font-brand mb-3 text-2xl text-[var(--teal)]">יצירת קשר</h2>
             <ul className="space-y-1 text-white/85">
               {biz.phone && (
                 <li>

@@ -139,7 +139,7 @@ export function CatalogGrid({
                   <SiteImage image={i.image} alt={i.name} className="aspect-square w-full bg-white" />
                 </Link>
                 {i.kind === "custom" && (
-                  <span className="font-brand absolute right-3 top-3 rotate-3 border-2 border-brand-ink bg-[var(--pink)] px-3 py-0.5 text-lg transition group-hover:rotate-0">
+                  <span className="font-brand absolute right-3 top-3 rotate-3 rounded-full border-2 border-brand-ink bg-[var(--teal)] px-3 py-0.5 text-lg transition group-hover:rotate-0">
                     הרכבה אישית
                   </span>
                 )}

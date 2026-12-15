@@ -37,7 +37,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <ToastProvider>
       <div className="min-h-screen md:flex">
         <header className="no-print flex items-center justify-between border-b bg-white px-4 py-2 md:hidden">
-          <Image src="/brand/logo.svg" alt="ARTISET" width={110} height={36} />
+          <Image src="/brand/logo-framed.png" alt="ARTISET" width={110} height={36} />
           <button className="rounded border px-2 py-1 text-sm" onClick={() => setOpen(!open)} aria-expanded={open}>
             תפריט
           </button>
@@ -47,7 +47,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           className={cx("no-print w-full shrink-0 border-l bg-white md:block md:min-h-screen md:w-56", open ? "block" : "hidden")}
         >
           <Link href="/admin" className="hidden p-4 md:block">
-            <Image src="/brand/logo.svg" alt="ARTISET" width={150} height={48} />
+            <Image src="/brand/logo-framed.png" alt="ARTISET" width={150} height={48} />
           </Link>
           {NAV.map((g) => (
             <div key={g.title} className="mb-4">

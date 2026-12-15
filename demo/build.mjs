@@ -72,7 +72,7 @@ fs.writeFileSync(path.join(out, "app.css"), font + "\n" + compiler.build(scanner
 fs.mkdirSync(path.join(out, "fonts"), { recursive: true });
 fs.copyFileSync(path.join(root, "src/app/fonts/PanoramaPM-Regular.woff2"), path.join(out, "fonts/PanoramaPM-Regular.woff2"));
 fs.mkdirSync(path.join(out, "brand"), { recursive: true });
-fs.copyFileSync(path.join(root, "public/brand/logo.svg"), path.join(out, "brand/logo.svg"));
+fs.copyFileSync(path.join(root, "public/brand/logo-framed.png"), path.join(out, "brand/logo-framed.png"));
 const catalog = fs.readFileSync(path.join(root, "demo/catalog.json"), "utf8");
 const keys = [...catalog.matchAll(/"(?:thumb_)?key":"([^"]+)"/g)].map((m) => m[1]);
 for (const k of new Set(keys)) {

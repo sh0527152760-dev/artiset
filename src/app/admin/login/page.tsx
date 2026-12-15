@@ -28,7 +28,7 @@ export default function LoginPage() {
           }
         }}
       >
-        <Image src="/brand/logo.svg" alt="ARTISET" width={180} height={58} className="mx-auto" />
+        <Image src="/brand/logo-framed.png" alt="ARTISET" width={180} height={58} className="mx-auto" />
         <h1 className="text-center text-lg font-semibold">כניסת מנהלת</h1>
         {error && <ErrorBox>{error}</ErrorBox>}
         <Field label="אימייל">
