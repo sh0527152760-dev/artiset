@@ -58,7 +58,7 @@ export default async function KitPage({ params }: PageProps<"/kit/[id]">) {
         <div className="space-y-8">
           <Gallery images={rk.images} name={rk.name} />
           <div>
-            <h1 className="font-brand text-4xl">{rk.name}</h1>
+            <h1 className="font-brand text-5xl"><span className="title-mark">{rk.name}</span></h1>
             <p className="mt-1 text-sm text-neutral-500">{kt.name}</p>
             {rk.description && <p className="mt-4 whitespace-pre-line leading-relaxed text-neutral-700">{rk.description}</p>}
           </div>

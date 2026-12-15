@@ -58,7 +58,7 @@ export function KitOrderBox({
 
   return (
     <aside className="lg:sticky lg:top-24 lg:self-start">
-      <div className="frame space-y-4 bg-white p-5">
+      <div className="frame-offset space-y-4 bg-white p-5">
         <label className="flex items-center justify-between gap-2">
           <span>כמות ערכות</span>
           <input
@@ -107,11 +107,11 @@ export function KitOrderBox({
             upsert({ kit_type_id: kitTypeId, ready_kit_id: readyKitId, selections, quantity: qty });
             router.push("/order");
           }}
-          className="w-full bg-brand-ink py-3 text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn btn-pink w-full disabled:cursor-not-allowed disabled:opacity-40"
         >
           הוספה להזמנה
         </button>
-        <Link href={`/builder?ready=${readyKitId}`} className="frame block py-3 text-center hover:bg-brand-pink/40">
+        <Link href={`/builder?ready=${readyKitId}`} className="btn btn-ghost w-full">
           התאמה אישית של הערכה
         </Link>
       </div>

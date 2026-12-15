@@ -1,3 +1,4 @@
+import { PageBand } from "@/components/site/PageBand";
 import type { Metadata } from "next";
 import { getSite } from "@/server/services/site";
 import type { SettingValue } from "@/lib/settings";
@@ -9,9 +10,10 @@ export default async function ContactPage() {
   const b = (await getSite()).settings.business as SettingValue<"business">;
   const wa = b.whatsapp.replace(/[^\d]/g, "").replace(/^0/, "972");
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-brand mb-6 text-4xl">צור קשר</h1>
-      <div className="frame grid gap-3 bg-white p-6 text-lg">
+    <>
+      <PageBand title="צור קשר" />
+      <div className="mx-auto max-w-3xl px-4 py-10">
+      <div className="frame-offset grid gap-3 bg-white p-8 text-lg">
         {b.phone && (
           <p>
             טלפון: <a className="underline" dir="ltr" href={`tel:${b.phone}`}>{b.phone}</a>
@@ -34,5 +36,6 @@ export default async function ContactPage() {
         {!b.phone && !b.email && !wa && <p className="text-base text-neutral-500">פרטי הקשר יתווספו בקרוב.</p>}
       </div>
     </div>
+    </>
   );
 }

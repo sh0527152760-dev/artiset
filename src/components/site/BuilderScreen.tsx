@@ -72,7 +72,7 @@ export function BuilderScreen() {
   if (!kt)
     return (
       <div>
-        <h1 className="font-brand mb-2 text-4xl">הרכבה אישית</h1>
+        <h1 className="font-brand mb-2 text-5xl"><span className="title-mark">הרכבה אישית</span></h1>
         <p className="mb-6 text-neutral-600">בחרו סוג יצירה כדי להתחיל.</p>
         {!catalog.kit_types.length ? (
           <p className="frame-thin p-8 text-center text-sm text-neutral-500">סוגי היצירה יתעדכנו בקרוב</p>
@@ -127,7 +127,7 @@ export function BuilderScreen() {
     <div>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-brand text-4xl">{kt.name}</h1>
+          <h1 className="font-brand text-5xl"><span className="title-mark">{kt.name}</span></h1>
           {rkName && <p className="text-sm text-neutral-600">מבוסס על הערכה &quot;{rkName}&quot;</p>}
           {lineId && <p className="text-sm text-neutral-600">עריכת שורה קיימת בהזמנה</p>}
         </div>
@@ -164,10 +164,10 @@ export function BuilderScreen() {
               להזמנה ({lines.length})
             </Link>
           )}
-          <button type="button" disabled={!valid} onClick={() => save("another")} className="frame px-4 py-2 text-sm hover:bg-brand-pink/40 disabled:opacity-40">
+          <button type="button" disabled={!valid} onClick={() => save("another")} className="btn btn-ghost disabled:opacity-40">
             {lineId ? "עדכון והרכבת ערכה נוספת" : "הוספה והרכבת ערכה נוספת"}
           </button>
-          <button type="button" disabled={!valid} onClick={() => save("order")} className="bg-brand-ink px-5 py-2 text-sm text-white hover:bg-black disabled:opacity-40">
+          <button type="button" disabled={!valid} onClick={() => save("order")} className="btn btn-ink disabled:opacity-40">
             {lineId ? "עדכון השורה והמשך" : "הוספה להזמנה"}
           </button>
         </div>

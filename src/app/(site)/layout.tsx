@@ -32,28 +32,31 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         דילוג לתוכן
       </a>
       <SiteHeader links={nav} />
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 pb-16 has-[>section:last-child.band-ink]:pb-0">
         {children}
       </main>
-      <footer className="no-print mt-16 border-t-2 border-brand-ink bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
+      <footer className="no-print band-ink dots-light relative overflow-hidden">
+        <span aria-hidden className="shape shape-circle float-slow -bottom-16 -left-16 h-48 w-48 opacity-80" />
+        <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
           <div>
-            <Image src="/brand/logo.svg" alt="ARTISET ארטיסט" width={150} height={48} />
-            <p className="mt-3 text-sm text-neutral-600">ערכות יצירה לבתי ספר, קבוצות ומוסדות</p>
+            <span className="inline-block bg-white p-1 transition duration-300 hover:-rotate-2">
+              <Image src="/brand/logo.svg" alt="ARTISET ארטיסט" width={150} height={48} />
+            </span>
+            <p className="mt-3 text-sm text-white/75">ערכות יצירה לבתי ספר, קבוצות ומוסדות</p>
           </div>
           <div className="text-sm">
-            <h2 className="font-brand mb-2 text-lg">ניווט</h2>
-            <ul className="space-y-1">
+            <h2 className="font-brand mb-3 text-2xl text-[var(--pink)]">ניווט</h2>
+            <ul className="space-y-1.5">
               {nav.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:underline">
+                  <Link href={l.href} className="link-u">
                     {l.label}
                   </Link>
                 </li>
               ))}
               {legal.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:underline">
+                  <Link href={l.href} className="link-u">
                     {l.label}
                   </Link>
                 </li>
@@ -61,8 +64,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </ul>
           </div>
           <div className="text-sm">
-            <h2 className="font-brand mb-2 text-lg">יצירת קשר</h2>
-            <ul className="space-y-1 text-neutral-700">
+            <h2 className="font-brand mb-3 text-2xl text-[var(--pink)]">יצירת קשר</h2>
+            <ul className="space-y-1 text-white/85">
               {biz.phone && (
                 <li>
                   טלפון: <a href={`tel:${biz.phone}`} dir="ltr" className="hover:underline">{biz.phone}</a>
@@ -75,11 +78,11 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               )}
               {biz.address && <li>{biz.address}</li>}
               {biz.hours && <li>{biz.hours}</li>}
-              {!biz.phone && !biz.email && <li className="text-neutral-400">פרטי הקשר יתווספו בקרוב</li>}
+              {!biz.phone && !biz.email && <li className="text-white/50">פרטי הקשר יתווספו בקרוב</li>}
             </ul>
           </div>
         </div>
-        <p className="border-t py-3 text-center text-xs text-neutral-500">© {new Date().getFullYear()} {biz.name || "ARTISET"}</p>
+        <p className="relative border-t border-white/15 py-4 text-center text-xs text-white/60">© {new Date().getFullYear()} {biz.name || "ARTISET"}</p>
       </footer>
     </div>
   );

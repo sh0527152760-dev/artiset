@@ -30,9 +30,9 @@ export function OrderSuccess() {
   if (!data)
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h1 className="font-brand mb-3 text-4xl">אין בקשה להצגה</h1>
+        <h1 className="font-brand mb-3 text-5xl"><span className="title-mark">אין בקשה להצגה</span></h1>
         <p className="mb-6 text-neutral-600">לא נמצאה כאן בקשת הזמנה שנשלחה. אם שלחתם בקשה, מספר ההזמנה מופיע במייל האישור.</p>
-        <Link href="/order" className="frame px-5 py-2 hover:bg-brand-pink/40">
+        <Link href="/order" className="btn btn-ghost">
           להזמנה שלי
         </Link>
       </div>
@@ -42,7 +42,7 @@ export function OrderSuccess() {
     <div className="mx-auto max-w-2xl px-4 py-12">
       <div className="frame bg-white p-6 sm:p-8">
         <p className="mb-2 text-sm text-neutral-500">הבקשה התקבלה</p>
-        <h1 className="font-brand mb-4 text-4xl">תודה, {data.customer_name}</h1>
+        <h1 className="font-brand mb-4 text-5xl"><span className="title-mark">תודה, {data.customer_name}</span></h1>
         <p className="mb-6 text-lg">
           מספר ההזמנה: <strong className="bg-brand-pink px-2">{data.order_number}</strong>
         </p>
@@ -67,7 +67,7 @@ export function OrderSuccess() {
           <li>תאריך היעד שביקשתם ({date}) עדיין אינו מאושר.</li>
         </ul>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/" className="frame px-5 py-2 hover:bg-brand-pink/40">
+          <Link href="/" className="btn btn-ghost">
             לדף הבית
           </Link>
         </div>

@@ -37,3 +37,249 @@ body {
     background: #fff;
   }
 }
+
+/* ───────────── ARTISET site v2: pink & dark bands, playful hover motion ─────────────
+   In the components layer so Tailwind utilities (md:hidden, w-full…) still win. */
+@layer components {
+:root {
+  --pink: #efbfcb;
+  --pink-soft: #fbe6ec;
+  --pink-deep: #e79aae;
+  --ink: #3c3c3b;
+  --ink-deep: #2b2b2a;
+}
+.band-ink {
+  background: var(--ink);
+  color: #fff;
+}
+.band-pink {
+  background: var(--pink);
+  color: var(--ink);
+}
+.band-soft {
+  background: var(--pink-soft);
+}
+/* subtle dotted texture for bands */
+.dots-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1.2px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+.dots-ink {
+  background-image: radial-gradient(rgba(60, 60, 59, 0.12) 1.2px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+
+/* buttons that pop up with an offset "frame" shadow */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--ink);
+  padding: 0.8rem 1.6rem;
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.btn:hover {
+  transform: translate(-3px, -3px);
+}
+.btn:active {
+  transform: translate(0, 0);
+  box-shadow: none !important;
+}
+.btn-pink {
+  background: var(--pink);
+  color: var(--ink);
+}
+.btn-pink:hover {
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.band-ink .btn-pink {
+  border-color: var(--pink);
+}
+.band-ink .btn-pink:hover {
+  box-shadow: 6px 6px 0 #fff;
+}
+.btn-ink {
+  background: var(--ink);
+  color: #fff;
+}
+.btn-ink:hover {
+  box-shadow: 6px 6px 0 var(--pink);
+}
+.btn-ghost {
+  background: transparent;
+  color: inherit;
+}
+.btn-ghost:hover {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--pink);
+}
+.band-ink .btn-ghost {
+  border-color: #fff;
+}
+.btn-sm {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+/* cards that lift, with an offset pink frame and zooming image */
+.card-pop {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.card-pop:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--pink-deep);
+}
+.band-pink .card-pop:hover,
+.band-soft .card-pop:hover {
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.zoom {
+  overflow: hidden;
+}
+.zoom > * {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.group:hover .zoom > *,
+.zoom:hover > * {
+  transform: scale(1.06);
+}
+
+/* animated underline links */
+.link-u {
+  background-image: linear-gradient(var(--pink-deep), var(--pink-deep));
+  background-size: 0% 3px;
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  transition: background-size 0.25s ease;
+  padding-bottom: 2px;
+}
+.link-u:hover,
+.link-u[aria-current="page"] {
+  background-size: 100% 3px;
+}
+
+/* the logo's framed look, offset */
+.frame-offset {
+  border: 2px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--pink);
+}
+.band-ink .frame-offset {
+  border-color: #fff;
+}
+
+/* decorative shapes */
+.shape {
+  position: absolute;
+  pointer-events: none;
+}
+.shape-circle {
+  border-radius: 9999px;
+  background: var(--pink);
+}
+.shape-ring {
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+}
+.shape-square {
+  border: 2px solid currentColor;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 6deg));
+  }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+.float-slow {
+  animation: float 9s ease-in-out infinite;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise-2 {
+  animation-delay: 0.12s;
+}
+.rise-3 {
+  animation-delay: 0.24s;
+}
+.rise-4 {
+  animation-delay: 0.36s;
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+.hover-wiggle:hover .wiggle-target {
+  animation: wiggle 0.5s ease;
+}
+.arrow-move {
+  transition: transform 0.25s ease;
+}
+.group:hover .arrow-move {
+  transform: translateX(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .float-slow,
+  .marquee,
+  .rise,
+  .hover-wiggle:hover .wiggle-target {
+    animation: none !important;
+  }
+  .btn,
+  .card-pop,
+  .zoom > *,
+  .arrow-move {
+    transition: none !important;
+  }
+}
+.title-mark {
+  background-image: linear-gradient(transparent 68%, var(--pink) 68%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+}

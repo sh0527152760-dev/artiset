@@ -56,7 +56,7 @@ export function QuoteScreen() {
           <span className="mb-1 block">שם מוסד / לקוח (אופציונלי)</span>
           <input className="frame-thin px-3 py-2" value={customer} onChange={(e) => setCustomer(e.target.value)} />
         </label>
-        <button type="button" onClick={() => window.print()} className="bg-brand-ink px-5 py-2 text-white">
+        <button type="button" onClick={() => window.print()} className="btn btn-ink">
           הדפסה / שמירה כ־PDF
         </button>
         <Link href="/order" className="px-3 py-2 text-sm underline">
@@ -67,7 +67,7 @@ export function QuoteScreen() {
       <article className="frame bg-white p-8 print:border-0 print:p-0">
         <header className="flex items-start justify-between gap-6 border-b-2 border-brand-ink pb-5">
           <div className="text-sm">
-            <h1 className="font-brand text-4xl">הצעת מחיר</h1>
+            <h1 className="font-brand text-5xl">הצעת מחיר</h1>
             <p className="mt-1">תאריך: {date}</p>
             {customer && <p>עבור: {customer}</p>}
             {validUntil && <p>בתוקף עד: {validUntil}</p>}

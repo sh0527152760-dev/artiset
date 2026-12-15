@@ -1,3 +1,4 @@
+import { PageBand } from "@/components/site/PageBand";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,8 +12,9 @@ export default async function GuidesPage() {
   const kts = (await getSite()).kit_types.filter((k) => k.instructions || k.video);
   if (!kts.length) notFound();
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-brand mb-6 text-4xl">מדריכים</h1>
+    <>
+      <PageBand title="מדריכים" />
+      <div className="mx-auto max-w-4xl px-4 py-10">
       <ul className="space-y-6">
         {kts.map((k) => (
           <li key={k.id} id={k.id} className="frame grid gap-4 bg-white sm:grid-cols-[12rem_1fr]">
@@ -36,5 +38,6 @@ export default async function GuidesPage() {
         ))}
       </ul>
     </div>
+    </>
   );
 }

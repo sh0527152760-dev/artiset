@@ -83,13 +83,13 @@ export function OrderScreen({ ordersOpen }: { ordersOpen: boolean }) {
   if (!lines.length)
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h1 className="font-brand mb-3 text-4xl">ההזמנה שלי</h1>
+        <h1 className="font-brand mb-3 text-5xl"><span className="title-mark">ההזמנה שלי</span></h1>
         <p className="mb-6 text-neutral-600">עוד לא נוספו ערכות להזמנה.</p>
         <div className="flex justify-center gap-3">
-          <Link href="/catalog" className="frame px-5 py-2 hover:bg-brand-pink/40">
+          <Link href="/catalog" className="btn btn-ghost">
             לקטלוג
           </Link>
-          <Link href="/builder" className="bg-brand-ink px-5 py-2 text-white">
+          <Link href="/builder" className="btn btn-ink">
             להרכבה אישית
           </Link>
         </div>
@@ -185,7 +185,7 @@ export function OrderScreen({ ordersOpen }: { ordersOpen: boolean }) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="font-brand mb-6 text-4xl">ההזמנה שלי</h1>
+      <h1 className="font-brand mb-6 text-5xl"><span className="title-mark">ההזמנה שלי</span></h1>
       <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
         <div className="space-y-8">
           <section aria-labelledby="lines-h">
@@ -404,10 +404,10 @@ export function OrderScreen({ ordersOpen }: { ordersOpen: boolean }) {
               </p>
             )}
             <div className="flex flex-wrap gap-3">
-              <button type="submit" disabled={sending} className="bg-brand-ink px-6 py-3 text-white hover:bg-black disabled:opacity-60">
+              <button type="submit" disabled={sending} className="btn btn-ink disabled:opacity-60">
                 {sending ? "שולח…" : "שליחת בקשת הזמנה"}
               </button>
-              <Link href="/quote" className="frame px-6 py-3 hover:bg-brand-pink/40">
+              <Link href="/quote" className="btn btn-ghost">
                 הפקת הצעת מחיר
               </Link>
             </div>

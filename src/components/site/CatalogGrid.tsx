@@ -97,7 +97,7 @@ export function CatalogGrid({
             type="button"
             aria-pressed={!active}
             onClick={reset}
-            className={`px-3 py-1 text-sm ${!active ? "bg-brand-ink text-white" : "frame-thin bg-white hover:bg-brand-pink/30"}`}
+            className={`rounded-full border-2 border-brand-ink px-4 py-1 text-sm transition hover:-translate-y-0.5 ${!active ? "bg-brand-ink text-white" : "bg-white hover:bg-[var(--pink)]"}`}
           >
             הכל
           </button>
@@ -110,7 +110,7 @@ export function CatalogGrid({
                 type="button"
                 aria-pressed={on}
                 onClick={() => setTagIds(on ? tagIds.filter((x) => x !== t.id) : [...tagIds, t.id])}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 text-sm ${on ? "bg-brand-pink text-brand-ink ring-1 ring-brand-ink" : "frame-thin bg-white hover:bg-brand-pink/30"}`}
+                className={`inline-flex items-center gap-1.5 rounded-full border-2 border-brand-ink px-4 py-1 text-sm transition hover:-translate-y-0.5 ${on ? "bg-[var(--pink)] text-brand-ink" : "bg-white hover:bg-[var(--pink-soft)]"}`}
               >
                 {sw && <span aria-hidden className="h-3 w-3 rounded-full border" style={{ background: sw }} />}
                 {t.name}
@@ -134,14 +134,18 @@ export function CatalogGrid({
           {shown.map((i) => {
             const href = i.kind === "ready" ? `/kit/${i.id}` : `/builder?kit=${i.kit_type_id}`;
             return (
-              <li key={i.kind + i.id} className="group frame flex flex-col bg-white transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--color-brand-pink)]">
-                <Link href={href} className="block">
+              <li key={i.kind + i.id} className="group card-pop frame relative flex flex-col bg-white">
+                <Link href={href} className="zoom block">
                   <SiteImage image={i.image} alt={i.name} className="aspect-square w-full bg-white" />
                 </Link>
+                {i.kind === "custom" && (
+                  <span className="font-brand absolute right-3 top-3 rotate-3 border-2 border-brand-ink bg-[var(--pink)] px-3 py-0.5 text-lg transition group-hover:rotate-0">
+                    הרכבה אישית
+                  </span>
+                )}
                 <div className="flex flex-1 flex-col gap-2 border-t-2 border-brand-ink p-4">
-                  {i.kind === "custom" && <span className="w-fit bg-brand-pink px-2 text-xs">הרכבה אישית</span>}
-                  <h3 className="font-brand text-xl leading-tight">
-                    <Link href={href} className="hover:underline">
+                  <h3 className="font-brand text-2xl leading-tight">
+                    <Link href={href} className="link-u">
                       {i.name}
                     </Link>
                   </h3>
@@ -168,11 +172,11 @@ export function CatalogGrid({
                     </p>
                     <div className="flex gap-1">
                       {i.kind === "ready" && (
-                        <Link href={`/builder?ready=${i.id}`} className="frame-thin px-2 py-1 text-xs hover:bg-brand-pink/40">
+                        <Link href={`/builder?ready=${i.id}`} className="btn btn-sm btn-ghost">
                           התאמה
                         </Link>
                       )}
-                      <Link href={href} className="bg-brand-ink px-3 py-1 text-xs text-white hover:bg-black">
+                      <Link href={href} className="btn btn-sm btn-ink">
                         {i.kind === "ready" ? "צפייה" : "להרכבה"}
                       </Link>
                     </div>
@@ -185,7 +189,7 @@ export function CatalogGrid({
       )}
       {limit && filtered.length > limit && (
         <div className="mt-6 text-center">
-          <Link href="/catalog" className="frame inline-block px-6 py-2 hover:bg-brand-pink/40">
+          <Link href="/catalog" className="btn btn-ink">
             לכל הקטלוג
           </Link>
         </div>

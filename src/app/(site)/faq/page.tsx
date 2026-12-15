@@ -1,3 +1,4 @@
+import { PageBand } from "@/components/site/PageBand";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSite } from "@/server/services/site";
@@ -9,8 +10,9 @@ export default async function FaqPage() {
   const { faq } = (await getSite()).settings.pages as SettingValue<"pages">;
   if (!faq.length) notFound();
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-brand mb-6 text-4xl">שאלות נפוצות</h1>
+    <>
+      <PageBand title="שאלות נפוצות" />
+      <div className="mx-auto max-w-3xl px-4 py-10">
       <div className="space-y-3">
         {faq.map((f, i) => (
           <details key={i} className="frame-thin bg-white p-4">
@@ -20,5 +22,6 @@ export default async function FaqPage() {
         ))}
       </div>
     </div>
+    </>
   );
 }
