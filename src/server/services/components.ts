@@ -13,7 +13,6 @@ import {
   componentTypeInput,
   parsePatch,
 } from "@/lib/validation";
-import type { z } from "zod";
 import type { ComponentSize } from "@/lib/types";
 
 type Tx = Parameters<Parameters<DB["transaction"]>[0]>[0];
@@ -25,7 +24,7 @@ export async function listComponentTypes(db: DB = getDb()) {
   const rows = await db
     .select({
       t: componentTypes,
-      count: sql<number>`(select count(*) from ${components} c where c.type_id = ${componentTypes.id} and not c.is_hidden and (c.color_tag_id is null or c.is_available))`,
+      count: sql<number>`(select count(*) from components c where c.type_id = "component_types"."id" and not c.is_hidden and (c.color_tag_id is null or c.is_available))`,
     })
     .from(componentTypes)
     .orderBy(asc(componentTypes.sort_order), asc(componentTypes.name));

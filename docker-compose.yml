@@ -1,0 +1,23 @@
+# Local or single-server setup: PostgreSQL + the app. Files are kept in the "storage" volume
+# (STORAGE_DRIVER=local). For production prefer S3-compatible storage (see README).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: artiset
+      POSTGRES_PASSWORD: artiset
+      POSTGRES_DB: artiset
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://artiset:artiset@db:5432/artiset
+      LOCAL_STORAGE_DIR: /data/storage
+    volumes: [storage:/data/storage]
+    ports: ["3000:3000"]
+    depends_on: [db]
+volumes:
+  pgdata:
+  storage:

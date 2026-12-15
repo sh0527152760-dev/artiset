@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "tsx --env-file=.env scripts/seed.ts",
+    "db:seed": "tsx --conditions=react-server --env-file=.env scripts/seed.ts",
     "hash-password": "node scripts/hash-password.mjs"
   },
   "dependencies": {

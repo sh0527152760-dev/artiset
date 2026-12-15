@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ARTISET | ארטיסט
 
-## Getting Started
+אתר מסחרי ויישום ניהול לעסק ערכות יצירה. מקור הדרישות: [`SPEC.md`](SPEC.md) (אפיון v1.5).
+ארכיטקטורה, סכמה והחלטות מימוש: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). מצב העבודה: [`docs/TASKS.md`](docs/TASKS.md).
 
-First, run the development server:
+**מצב נוכחי:** שלבים 1–2 (תשתית, מאגרים, תגיות, העלאה מרוכזת, סוגי ערכות, מנגנון הרכבה, תמחור, ערכות מוכנות) — ממשק ניהול האתר ב־`/admin`.
+האתר הציבורי (שלב 3) ויישום ניהול העסק (שלבים 4–5) טרם נבנו.
+
+> ⚠️ סביבת פיתוח. מחירים, מדרגות הנחה, מדיניות משלוח ותוספות טרם אושרו (סעיף 15 באפיון). נתוני ה־seed מסומנים "(דוגמה)" ואינם מחירים אמיתיים.
+
+## Stack
+
+- **Next.js 16** (App Router, TypeScript) — שרת אחד ושלושה ממשקים: אתר (`/`), ניהול אתר (`/admin`), יישום ניהול עסק (`/app`, משלב 4)
+- **PostgreSQL** + **Drizzle ORM** (מיגרציות SQL בתיקיית `drizzle/`)
+- **zod** לאימות קלט בשרת, **sharp** לאופטימיזציית תמונות, **jose/bcryptjs** לכניסת מנהלת
+- אחסון קבצים: דיסק מקומי בפיתוח, כל שירות תואם S3 (Cloudflare R2, AWS S3) בייצור
+- בדיקות: **Vitest** (תמחור, הרכבה ושירותים מול מסד בדיקות)
+
+## הרצה מקומית
+
+דרישות: Node.js 22+, PostgreSQL 16 (או Docker).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env          # ולמלא ערכים (ראו למטה)
+npm run hash-password -- "סיסמה-חזקה-באורך-10+"   # להעתיק ל-ADMIN_PASSWORD_HASH
+npm run db:migrate            # יצירת הטבלאות
+npm run db:seed               # אופציונלי: מאגרים, צבעים וסוג ערכה לדוגמה (פיתוח בלבד)
+npm run dev                   # http://localhost:3000/admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+עם Docker: `docker compose up -d db` להרמת PostgreSQL בלבד, או `docker compose up --build` להרמת הכול.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## משתני סביבה
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| משתנה | תיאור |
+|---|---|
+| `DATABASE_URL` | חיבור PostgreSQL |
+| `TEST_DATABASE_URL` | מסד נפרד לבדיקות (**נמחק בכל הרצת בדיקות**) |
+| `ADMIN_EMAIL` | אימייל הכניסה של המנהלת |
+| `ADMIN_PASSWORD_HASH` | hash של bcrypt (`npm run hash-password`). בקובץ `.env` יש לכתוב כל `$` כ־`\$` |
+| `SESSION_SECRET` | מחרוזת אקראית, 32 תווים לפחות (`openssl rand -base64 48`) |
+| `STORAGE_DRIVER` | `local` (פיתוח) או `s3` |
+| `LOCAL_STORAGE_DIR` | תיקיית קבצים כש־`local` (ברירת מחדל `./storage`) |
+| `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET_PUBLIC`, `S3_BUCKET_PRIVATE`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | כש־`s3`. שני דליים: ציבורי לתמונות קטלוג, פרטי לקבצי מקור וקבצי הזמנות |
 
-## Learn More
+סודות נשמרים רק במשתני סביבה, לעולם לא בדפדפן או בקוד.
 
-To learn more about Next.js, take a look at the following resources:
+## פקודות
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| פקודה | |
+|---|---|
+| `npm run dev` | שרת פיתוח |
+| `npm run build` / `npm start` | בנייה והרצה לייצור |
+| `npm test` | כל הבדיקות (דורש `TEST_DATABASE_URL`) |
+| `npm run typecheck` / `npm run lint` | בדיקת טיפוסים ולינט |
+| `npm run db:generate` | יצירת מיגרציה חדשה אחרי שינוי `src/db/schema.ts` |
+| `npm run db:migrate` | החלת מיגרציות |
+| `npm run db:seed` | נתוני פיתוח לדוגמה (מסרב לרוץ על מסד שכבר יש בו מאגרים) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## מיגרציות
 
-## Deploy on Vercel
+1. משנים את `src/db/schema.ts`
+2. `npm run db:generate -- --name תיאור_קצר` יוצר קובץ SQL ב־`drizzle/`
+3. בודקים את קובץ ה־SQL ומבצעים commit
+4. `npm run db:migrate` בכל סביבה (ב־Docker זה רץ אוטומטית בעלייה)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## פריסה (דומיין ואחסון)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+האפליקציה היא שרת Node רגיל, ולכן אפשר להעביר אותה לכל אחסון:
+
+- **שרת VPS / Docker** (למשל Hetzner, DigitalOcean): `docker compose up -d --build`, מאחורי Caddy/Nginx עם HTTPS, וחיבור הדומיין ב־DNS.
+- **Vercel / Render / Railway**: מחברים את המאגר, מגדירים משתני סביבה, PostgreSQL מנוהל (Neon, Supabase, Render) ו־`STORAGE_DRIVER=s3` (דיסק מקומי אינו קבוע בפלטפורמות אלה).
+
+לפני עלייה לאוויר: סיסמה ו־`SESSION_SECRET` חדשים, גיבוי יומי של המסד ושל דלי הקבצים, הסרת `robots: { index: false }` מ־`src/app/layout.tsx`, ואישור ההחלטות בסעיף 15.
