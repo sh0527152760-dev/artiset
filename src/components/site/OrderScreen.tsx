@@ -172,6 +172,10 @@ export function OrderScreen({ ordersOpen }: { ordersOpen: boolean }) {
       document.querySelector<HTMLElement>("[role=alert]")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+    if (!quote && !quoteError) {
+      setNotice("המחיר מתעדכן. אפשר לשלוח שוב בעוד רגע.");
+      return;
+    }
     if (!quote?.valid) {
       setNotice("יש שורות שאינן תקינות בהזמנה. יש לעדכן אותן לפני השליחה.");
       return;

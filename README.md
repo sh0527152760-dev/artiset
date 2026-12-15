@@ -83,3 +83,8 @@ npm run dev                   # http://localhost:3000/admin
 
 `render.yaml` מגדיר שירות Docker חינמי ומסד PostgreSQL חינמי: ב־render.com → New → Blueprint → בחירת המאגר, מילוי `ADMIN_EMAIL` ו־`ADMIN_PASSWORD`, ופריסה. כל דחיפה ל־`main` מעדכנת את האתר.
 מגבלות: השירות נרדם אחרי כ־15 דקות ללא שימוש, המסד החינמי פג אחרי 30 יום, וקבצים שהועלו נמחקים בפריסה מחדש. לא לייצור.
+
+## Static live demo (no server)
+
+`node demo/build.mjs` bundles the public site into `dist/demo` with sample data from `demo/catalog.json`.
+Prices are computed in the browser with the same pricing functions the server uses; order submission is simulated and nothing is stored or sent.
