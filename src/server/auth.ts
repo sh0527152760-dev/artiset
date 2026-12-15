@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash, timingSafeEqual } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
@@ -25,12 +26,15 @@ export async function verifyCredentials(email: string, password: string, ip: str
   const a = attempts.get(ip);
   if (a && a.until > now && a.n >= 5) throw new HttpError(429, "יותר מדי ניסיונות. נסי שוב בעוד כמה דקות");
   const hash = process.env.ADMIN_PASSWORD_HASH;
+  // ADMIN_PASSWORD (plain, set in the host's secret settings) is accepted only when no hash is set
+  const plain = hash ? null : process.env.ADMIN_PASSWORD;
   const adminEmail = process.env.ADMIN_EMAIL;
+  const emailOk = !!adminEmail && email.trim().toLowerCase() === adminEmail.trim().toLowerCase();
   const ok =
-    !!hash &&
-    !!adminEmail &&
-    email.trim().toLowerCase() === adminEmail.trim().toLowerCase() &&
-    (await bcrypt.compare(password, hash));
+    emailOk &&
+    (hash
+      ? await bcrypt.compare(password, hash)
+      : !!plain && plain.length >= 8 && timingSafeEqual(createHash("sha256").update(password).digest(), createHash("sha256").update(plain).digest()));
   if (!ok) {
     const cur = a && a.until > now ? a : { n: 0, until: now + 10 * 60_000 };
     attempts.set(ip, { n: cur.n + 1, until: cur.until });

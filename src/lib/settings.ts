@@ -87,6 +87,14 @@ export const settingSchemas = {
   }),
   /** §5.5 quote settings */
   quote: z.object({ validity_days: z.number().int().min(1).max(365).nullable(), disclaimer: text(3000) }),
+  /** §7.5 business-app settings (never public). Secrets stay in environment variables. */
+  orders: z.object({
+    /** where new-order notifications go; empty = the business email */
+    notify_email: z.union([z.literal(""), z.email().max(200)]),
+    number_prefix: z.string().trim().max(10).regex(/^[A-Za-z0-9-]*$/, "אותיות לועזיות, ספרות ומקף בלבד"),
+    /** extra paragraph in the customer confirmation email */
+    customer_message: text(3000),
+  }),
 } as const;
 
 export type SettingKey = keyof typeof settingSchemas;
@@ -118,6 +126,7 @@ export const settingDefaults: { [K in SettingKey]: SettingValue<K> } = {
   },
   pages: { about: "", faq: [], terms: "", privacy: "", shipping_policy: "", accessibility: "" },
   quote: { validity_days: null, disclaimer: "" },
+  orders: { notify_email: "", number_prefix: "", customer_message: "" },
 };
 
 /** Keys that may be read by the public website. */

@@ -1,6 +1,6 @@
 /**
- * ARTISET data schema — website (catalog) entities, phases 1–2.
- * Spec: SPEC.md §3. Prices are integers in agorot. IDs are UUIDs.
+ * ARTISET data schema — website (catalog) entities (§3) and business app entities (§7).
+ * Spec: SPEC.md. Prices are integers in agorot. IDs are UUIDs.
  * Images/files are storage references (JSON), never binary data.
  */
 import { sql } from "drizzle-orm";
@@ -18,6 +18,15 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 import type { ImageRef, KitField, ReadyKitSelections, ComponentSize, FileRef } from "@/lib/types";
+import type {
+  DeliveryMethod,
+  OrderAddress,
+  OrderAttachment,
+  OrderCharge,
+  OrderHistoryEntry,
+  OrderItem,
+  PurchaseAttributes,
+} from "@/lib/orders";
 
 const timestamps = {
   created_at: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -138,3 +147,92 @@ export const settings = pgTable("settings", {
   value: jsonb("value").notNull(),
   updated_at: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/* ───────────────────────── Business app (phase 4, SPEC §7) ───────────────────────── */
+
+export const orderSourceEnum = pgEnum("order_source", ["website", "manual"]);
+export const orderStatusEnum = pgEnum("order_status", [
+  "new",
+  "in_progress",
+  "approved",
+  "preparing",
+  "ready",
+  "delivered",
+  "canceled",
+]);
+export const purchaseStatusEnum = pgEnum("purchase_status", ["to_buy", "ordered", "received", "canceled"]);
+
+/**
+ * §7.1 orders — a full snapshot of what was ordered. Never joined back to the catalog for
+ * display: catalog changes do not alter existing orders.
+ */
+export const orders = pgTable(
+  "orders",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    order_number: text("order_number").notNull(),
+    source: orderSourceEnum("source").notNull(),
+    source_request_id: uuid("source_request_id"),
+    /** sha256 of the submitted payload: same request id + different payload is rejected (§9) */
+    source_request_hash: text("source_request_hash"),
+    customer_name: text("customer_name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone").notNull(),
+    organization: text("organization").notNull().default(""),
+    address: jsonb("address").$type<OrderAddress | null>(),
+    delivery_method: jsonb("delivery_method").$type<DeliveryMethod>().notNull(),
+    target_date: text("target_date").notNull(), // YYYY-MM-DD
+    event_date: text("event_date"),
+    confirmed_delivery_date: text("confirmed_delivery_date"),
+    items: jsonb("items").$type<OrderItem[]>().notNull(),
+    subtotal: integer("subtotal").notNull(),
+    discount: integer("discount").notNull().default(0),
+    shipping_price: integer("shipping_price"),
+    extra_charges: jsonb("extra_charges").$type<OrderCharge[]>().notNull().default([]),
+    total: integer("total").notNull(),
+    customer_notes: text("customer_notes"),
+    admin_notes: text("admin_notes"),
+    attachments: jsonb("attachments").$type<OrderAttachment[]>().notNull().default([]),
+    status: orderStatusEnum("status").notNull().default("new"),
+    status_history: jsonb("status_history").$type<OrderHistoryEntry[]>().notNull().default([]),
+    ...timestamps,
+  },
+  (t) => [
+    uniqueIndex("orders_number_uq").on(t.order_number),
+    uniqueIndex("orders_source_request_uq").on(t.source_request_id),
+    index("orders_status_idx").on(t.status, t.target_date),
+    index("orders_email_idx").on(sql`lower(${t.email})`),
+  ],
+);
+
+/** §7.4 purchase_items — the business shopping list. Not inventory, not an expense. */
+export const purchaseItems = pgTable(
+  "purchase_items",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    component_id: uuid("component_id"),
+    size_id: text("size_id"),
+    name: text("name").notNull(),
+    attributes: jsonb("attributes").$type<PurchaseAttributes>().notNull().default({}),
+    image: jsonb("image").$type<ImageRef | null>(),
+    source_order_id: uuid("source_order_id").references(() => orders.id, { onDelete: "set null" }),
+    source_item_id: text("source_item_id"),
+    source_component_id: text("source_component_id"),
+    required_quantity: integer("required_quantity"),
+    quantity: integer("quantity").notNull(),
+    required_date: text("required_date").notNull(),
+    purchase_url: text("purchase_url"),
+    status: purchaseStatusEnum("status").notNull().default("to_buy"),
+    notes: text("notes"),
+    /** set when the source order changed or was canceled after import (§7.4) */
+    needs_review: boolean("needs_review").notNull().default(false),
+    ...timestamps,
+  },
+  (t) => [
+    uniqueIndex("purchase_source_uq")
+      .on(t.source_order_id, t.source_item_id, t.source_component_id)
+      .where(sql`${t.source_order_id} is not null`),
+    index("purchase_status_idx").on(t.status, t.required_date),
+    check("purchase_qty_pos", sql`${t.quantity} > 0`),
+  ],
+);

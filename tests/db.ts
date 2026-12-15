@@ -11,6 +11,6 @@ export { closeDb };
 
 export async function resetDb() {
   await getDb().execute(
-    sql.raw("truncate table ready_kits, kit_types, components, component_types, tags, settings restart identity cascade"),
+    sql.raw("truncate table purchase_items, orders, ready_kits, kit_types, components, component_types, tags, settings restart identity cascade"),
   );
 }

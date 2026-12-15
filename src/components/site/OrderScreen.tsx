@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { orderFormSchema, emptyOrderForm, type OrderForm } from "@/lib/order-form";
 import { useCart } from "./cart";
@@ -8,6 +9,22 @@ import { describeLine, useOrderQuote, useSiteCatalog } from "./order-data";
 import { SiteImage, ils } from "./media";
 
 const FORM_KEY = "artiset_order_form_v1";
+const REQUEST_KEY = "artiset_order_request_v1";
+export const SUCCESS_KEY = "artiset_order_success_v1";
+const MAX_FILES = 10;
+const MAX_FILE_MB = 20;
+
+type Attached = { file: File; item_id: string | null };
+
+/** One id per order request, kept until the server confirms it — a retry can never create a second order. */
+function requestId() {
+  let id = sessionStorage.getItem(REQUEST_KEY);
+  if (!id) {
+    id = crypto.randomUUID();
+    sessionStorage.setItem(REQUEST_KEY, id);
+  }
+  return id;
+}
 const inputCls = "frame-thin w-full bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink";
 
 function F({ label, error, children, required, hint }: { label: string; error?: string; children: React.ReactNode; required?: boolean; hint?: string }) {
@@ -30,16 +47,19 @@ function F({ label, error, children, required, hint }: { label: string; error?: 
 
 /**
  * §5.6 order request: summary of all kit lines without re-entering anything, editing,
- * shipping choice and the request form. Submission opens only after order intake is
- * tested end to end (phase 4) — until then nothing pretends to be sent.
+ * shipping choice, files and the request form. Sending is idempotent (one request id per
+ * order request) and is enabled only when ORDERS_ENABLED=true; nothing pretends to be sent.
  */
 export function OrderScreen({ ordersOpen }: { ordersOpen: boolean }) {
-  const { lines, ready, remove, duplicate, setQuantity } = useCart();
+  const router = useRouter();
+  const { lines, ready, remove, duplicate, setQuantity, clear } = useCart();
   const { catalog, error: catalogError } = useSiteCatalog();
   const [form, setForm] = useState<OrderForm>(emptyOrderForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [files, setFiles] = useState<File[]>([]);
+  const [files, setFiles] = useState<Attached[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [confirmedTotal, setConfirmedTotal] = useState<number | null>(null);
   const { quote, error: quoteError } = useOrderQuote(lines, form.shipping_option_id || null, ready);
 
   // keep the form between visits (customer details stay in this browser only)
@@ -54,6 +74,8 @@ export function OrderScreen({ ordersOpen }: { ordersOpen: boolean }) {
   useEffect(() => {
     sessionStorage.setItem(FORM_KEY, JSON.stringify(form));
   }, [form]);
+  // a price confirmed after a "price changed" answer is valid only for that exact order
+  useEffect(() => setConfirmedTotal(null), [quote?.total]);
 
   if (!ready || (!catalog && !catalogError)) return <p className="py-16 text-center text-sm text-neutral-500">טוען…</p>;
   if (catalogError || !catalog) return <p className="mx-auto max-w-xl py-16 text-center text-red-700">{catalogError}</p>;
@@ -79,8 +101,63 @@ export function OrderScreen({ ordersOpen }: { ordersOpen: boolean }) {
   const set = (p: Partial<OrderForm>) => setForm((f) => ({ ...f, ...p }));
   const hasTerms = !!catalog.settings.pages.terms;
 
+  const addFiles = (list: FileList | null) => {
+    const picked = [...(list ?? [])];
+    const tooBig = picked.filter((f) => f.size > MAX_FILE_MB * 1024 * 1024);
+    const ok = picked.filter((f) => f.size <= MAX_FILE_MB * 1024 * 1024);
+    const next = [...files, ...ok.map((file) => ({ file, item_id: null }))].slice(0, MAX_FILES);
+    setFiles(next);
+    if (tooBig.length) setNotice(`הקבצים ${tooBig.map((f) => f.name).join(", ")} גדולים מ-${MAX_FILE_MB}MB ולא צורפו`);
+    else if (files.length + ok.length > MAX_FILES) setNotice(`אפשר לצרף עד ${MAX_FILES} קבצים`);
+  };
+
+  const send = async () => {
+    setSending(true);
+    try {
+      const fd = new FormData();
+      fd.append(
+        "payload",
+        JSON.stringify({
+          source_request_id: requestId(),
+          form,
+          lines: lines.map((l) => ({ id: l.id, kit_type_id: l.kit_type_id, ready_kit_id: l.ready_kit_id, selections: l.selections, quantity: l.quantity })),
+          expected_total: confirmedTotal ?? quote!.total,
+          files: files.map((f) => ({ item_id: f.item_id })),
+        }),
+      );
+      files.forEach((f, i) => fd.append(`file_${i}`, f.file));
+      fd.append("website", (document.getElementById("hp-website") as HTMLInputElement | null)?.value ?? "");
+      let res: Response;
+      try {
+        res = await fetch("/api/public/orders", { method: "POST", body: fd });
+      } catch {
+        setNotice("לא הצלחנו לוודא שהבקשה התקבלה (בעיית חיבור). אפשר ללחוץ שוב בבטחה: הבקשה לא תישלח פעמיים.");
+        return;
+      }
+      const body = await res.json().catch(() => ({}));
+      if (res.ok) {
+        sessionStorage.setItem(SUCCESS_KEY, JSON.stringify({ ...body, customer_name: form.customer_name, email: form.email }));
+        sessionStorage.removeItem(REQUEST_KEY);
+        sessionStorage.removeItem(FORM_KEY);
+        clear();
+        router.push("/order-success");
+        return;
+      }
+      if (res.status === 409 && body?.details?.code === "price_changed") {
+        setConfirmedTotal(body.details.total);
+        setNotice(`${body.error} הסכום המעודכן: ${ils(body.details.total)}. לחיצה נוספת על "שליחת בקשת הזמנה" מאשרת אותו.`);
+        return;
+      }
+      if (res.status === 409 && body?.details?.code === "request_mismatch") sessionStorage.removeItem(REQUEST_KEY);
+      setNotice(body?.error ?? "הבקשה לא נשלחה. נסו שוב או צרו קשר.");
+    } finally {
+      setSending(false);
+    }
+  };
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     setNotice(null);
     const r = orderFormSchema.safeParse(form);
     const errs: Record<string, string> = {};
@@ -103,6 +180,7 @@ export function OrderScreen({ ordersOpen }: { ordersOpen: boolean }) {
       setNotice("שליחת בקשות הזמנה דרך האתר תיפתח בקרוב. הפרטים נשמרו בדפדפן, ובינתיים אפשר להפיק הצעת מחיר וליצור קשר.");
       return;
     }
+    void send();
   };
 
   return (
@@ -260,11 +338,41 @@ export function OrderScreen({ ordersOpen }: { ordersOpen: boolean }) {
                 type="file"
                 multiple
                 className="text-sm"
-                onChange={(e) => setFiles([...(e.target.files ?? [])])}
-                accept=".png,.jpg,.jpeg,.pdf,.svg,.ai,.eps,.psd,.doc,.docx,.txt"
+                value=""
+                onChange={(e) => addFiles(e.target.files)}
+                accept=".png,.jpg,.jpeg,.gif,.webp,.heic,.pdf,.svg,.ai,.eps,.docx,.zip"
               />
             </F>
-            {files.length > 0 && <p className="text-xs text-neutral-600">{files.map((f) => f.name).join(", ")}</p>}
+            {files.length > 0 && (
+              <ul className="space-y-2 text-sm">
+                {files.map((f, i) => (
+                  <li key={i} className="frame-thin flex flex-wrap items-center gap-2 px-3 py-2">
+                    <span className="min-w-0 flex-1 truncate" dir="ltr">
+                      {f.file.name}
+                    </span>
+                    {lines.length > 0 && (
+                      <select
+                        aria-label={`שיוך הקובץ ${f.file.name}`}
+                        className="frame-thin bg-white px-2 py-1 text-xs"
+                        value={f.item_id ?? ""}
+                        onChange={(e) => setFiles(files.map((x, j) => (j === i ? { ...x, item_id: e.target.value || null } : x)))}
+                      >
+                        <option value="">לכל ההזמנה</option>
+                        {lines.map((l, j) => (
+                          <option key={l.id} value={l.id}>
+                            {j + 1}. {describeLine(catalog, l).name}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                    <button type="button" className="text-xs text-red-700 underline" onClick={() => setFiles(files.filter((_, j) => j !== i))}>
+                      הסרה
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <input id="hp-website" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
             <F label="בקשות והערות">
               <textarea className={inputCls} rows={4} value={form.notes} onChange={(e) => set({ notes: e.target.value })} />
@@ -296,8 +404,8 @@ export function OrderScreen({ ordersOpen }: { ordersOpen: boolean }) {
               </p>
             )}
             <div className="flex flex-wrap gap-3">
-              <button type="submit" className="bg-brand-ink px-6 py-3 text-white hover:bg-black">
-                שליחת בקשת הזמנה
+              <button type="submit" disabled={sending} className="bg-brand-ink px-6 py-3 text-white hover:bg-black disabled:opacity-60">
+                {sending ? "שולח…" : "שליחת בקשת הזמנה"}
               </button>
               <Link href="/quote" className="frame px-6 py-3 hover:bg-brand-pink/40">
                 הפקת הצעת מחיר

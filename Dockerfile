@@ -15,5 +15,5 @@ WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app ./
 EXPOSE 3000
-# apply migrations, then start
-CMD ["sh", "-c", "npx drizzle-kit migrate && npx next start -p 3000"]
+# migrations + optional demo seed + start (scripts/start.sh)
+CMD ["sh", "scripts/start.sh"]

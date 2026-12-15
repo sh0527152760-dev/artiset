@@ -13,7 +13,8 @@ import { createKitType, createReadyKit } from "@/server/services/kits";
 import { SUGGESTED_COLORS } from "@/lib/colors";
 
 async function main() {
-  if (process.env.NODE_ENV === "production") throw new Error("seed is for development only");
+  if (process.env.NODE_ENV === "production" && process.env.DEMO_SEED !== "true")
+    throw new Error("seed is for development / temporary preview only (set DEMO_SEED=true)");
   const db = getDb();
   if ((await db.select().from(componentTypes)).length) {
     console.log("Database already has pools — seed skipped.");

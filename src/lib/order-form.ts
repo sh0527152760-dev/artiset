@@ -1,4 +1,4 @@
-/** §5.6 order request form — shared schema (browser validation now, server intake in phase 4). */
+/** §5.6 order request form — one schema for browser validation and server intake. */
 import { z } from "zod";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -13,7 +13,8 @@ export const orderFormSchema = z
       .trim()
       .regex(/^(\+972|0)[\d\s-]{8,12}$/, "מספר טלפון לא תקין"),
     organization: z.string().trim().max(200),
-    shipping_option_id: z.string().min(1, "יש לבחור משלוח או איסוף"),
+    /** required when the business defined shipping options (checked by the form and the server) */
+    shipping_option_id: z.string().max(64),
     address: z.object({ city: z.string().trim().max(100), street: z.string().trim().max(200), notes: z.string().trim().max(300) }),
     target_date: date.refine((d) => d > today(), "תאריך היעד צריך להיות בעתיד"),
     event_date: z.union([z.literal(""), date]),

@@ -38,6 +38,10 @@ npm run dev                   # http://localhost:3000/admin
 | `DATABASE_URL` | חיבור PostgreSQL |
 | `TEST_DATABASE_URL` | מסד נפרד לבדיקות (**נמחק בכל הרצת בדיקות**) |
 | `ADMIN_EMAIL` | אימייל הכניסה של המנהלת |
+| `MAIL_DRIVER` | `log` (ברירת מחדל: מיילים נשמרים ב־`storage/mail-outbox`) או `smtp` עם `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_SECURE`, `MAIL_FROM` |
+| `APP_URL` | כתובת האתר, לקישור במייל למנהלת |
+| `ADMIN_PASSWORD` | חלופה ל־`ADMIN_PASSWORD_HASH` לסביבת תצוגה בלבד (נשמרת בסודות של שירות האחסון) |
+| `DEMO_SEED` | `true` טוען נתוני דוגמה בהפעלה ראשונה (תצוגה זמנית בלבד) |
 | `ORDERS_ENABLED` | `true` פותח את שליחת ההזמנות באתר. להשאיר כבוי עד בדיקת קליטה מקצה לקצה (שלב 4) |
 | `ADMIN_PASSWORD_HASH` | hash של bcrypt (`npm run hash-password`). בקובץ `.env` יש לכתוב כל `$` כ־`\$` |
 | `SESSION_SECRET` | מחרוזת אקראית, 32 תווים לפחות (`openssl rand -base64 48`) |
@@ -74,3 +78,8 @@ npm run dev                   # http://localhost:3000/admin
 - **Vercel / Render / Railway**: מחברים את המאגר, מגדירים משתני סביבה, PostgreSQL מנוהל (Neon, Supabase, Render) ו־`STORAGE_DRIVER=s3` (דיסק מקומי אינו קבוע בפלטפורמות אלה).
 
 לפני עלייה לאוויר: סיסמה ו־`SESSION_SECRET` חדשים, גיבוי יומי של המסד ושל דלי הקבצים, הסרת `robots: { index: false }` מ־`src/app/layout.tsx`, ואישור ההחלטות בסעיף 15.
+
+## תצוגה זמנית ב־Render
+
+`render.yaml` מגדיר שירות Docker חינמי ומסד PostgreSQL חינמי: ב־render.com → New → Blueprint → בחירת המאגר, מילוי `ADMIN_EMAIL` ו־`ADMIN_PASSWORD`, ופריסה. כל דחיפה ל־`main` מעדכנת את האתר.
+מגבלות: השירות נרדם אחרי כ־15 דקות ללא שימוש, המסד החינמי פג אחרי 30 יום, וקבצים שהועלו נמחקים בפריסה מחדש. לא לייצור.
